@@ -19,7 +19,6 @@ auto vlan10
 iface vlan10
     bridge-ports swp1
     bridge-vlan-aware no
-
 ```
 
 * sudo ifupdown -a
