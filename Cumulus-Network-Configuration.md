@@ -30,7 +30,7 @@ auto swp3
 iface swp3
     address 10.10.250.5/30
 ```
-* sudo ifupdown -a
+* sudo ifreload -a
 
 ### Verification commands
 * ifconfig 
