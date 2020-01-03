@@ -2,7 +2,7 @@
 
 * [Network Fundamentals](https://github.com/sconte934/sandbox01/wiki/Network-Fundamentals)
 * [Ubuntu Network Configuration](https://github.com/sconte934/sandbox01/wiki/Ubuntu-Network-Configuration)
-* [Cumulus Interface Configuration](https://github.com/sconte934/sandbox01/wiki/Cumulus-Network-Configuration)
+* [Cumulus Interface Configuration](https://github.com/sconte934/sandbox01/wiki/Cumulus-Interface-Configuration)
 * [Cumulus Routing Configuration](https://github.com/sconte934/sandbox01/wiki/Cumulus-Routing-Configuration) 
 * iptables Configuration
 * HA Proxy Configuration
