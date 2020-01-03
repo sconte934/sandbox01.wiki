@@ -44,3 +44,19 @@ vrrpd=no
 ```
 
 * systemctl restart frr
+* sudo vtysh
+
+```
+Hello, this is FRRouting (version 4.0+cl3u15).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+
+cumulus# conf t
+cumulus(config)# router ospf
+cumulus(config-router)# network 0.0.0.0/0 area 0
+cumulus(config-router)# end
+cumulus# write mem
+Note: this version of vtysh never writes vtysh.conf
+Building Configuration...
+Integrated configuration saved to /etc/frr//frr.conf
+[OK]
+```
