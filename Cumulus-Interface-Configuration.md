@@ -33,6 +33,13 @@ iface swp3
 ```
 * sudo ifreload -a
 
+### Example for r2
+
+### Example for r3
+
+### Example for r4
+
 ### Verification commands
 * ifconfig 
 * ifconfig -a
+
