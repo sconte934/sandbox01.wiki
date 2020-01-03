@@ -19,6 +19,7 @@ auto vlan10
 iface vlan10
     bridge-ports swp1
     bridge-vlan-aware no
+    address 10.10.10.1/24
 
 # r1 point to point link to r2
 auto swp2
