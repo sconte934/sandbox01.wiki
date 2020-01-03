@@ -21,3 +21,8 @@ network:
 ```
 
 * sudo netplan apply
+
+### Verification commands
+
+* sudo netstat -rvn
+* sudo ifconfig
