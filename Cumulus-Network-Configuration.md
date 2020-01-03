@@ -23,11 +23,15 @@ iface vlan10
 # r1 uplink to r2
 auto swp2
 iface swp2
- address 10.10.250.1/30
+    address 10.10.250.1/30
 
 # r1 uplink to r3
 auto swp3
 iface swp3
- address 10.10.250.5/30
+    address 10.10.250.5/30
 ```
 * sudo ifupdown -a
+
+### Verification commands
+* ifconfig 
+* ifconfig -a
