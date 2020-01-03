@@ -1,11 +1,18 @@
+### Example for c1
 
-`network:
+* sudo vi /etc/netplan/50-cloud-init.yaml
+
+```
+network:
   version: 2
   renderer: networkd
   ethernets:
     enp0s3:
      dhcp4: no
-     addresses: [192.168.1.233/24]
-     gateway4: 192.168.1.1
-     nameservers:
-       addresses: [8.8.8.8,8.8.4.4]`
+     addresses: [10.10.10.10/24]
+     routes:
+       - to: 10.0.0.0/8
+         via: 10.10.10.1
+```
+
+* sudo netplan apply
