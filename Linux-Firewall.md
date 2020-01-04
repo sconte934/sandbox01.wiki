@@ -39,7 +39,9 @@ network:
             addresses: [10.10.250.33/28]
 ```
 9. sudo netplan apply
-10. sudo vi /etc/frr/daemons
+10. sudo vi /etc/sysctl.conf
+11. sudo sysctl -p
+12. sudo vi /etc/frr/daemons
 ```
 # This file tells the frr package which daemons to start.
 #
@@ -117,8 +119,8 @@ vrrpd_options="  -A 127.0.0.1"
 #   all_wrap="/usr/bin/perf record --call-graph -"
 # the normal daemon command is added to this at the end.
 ```
-11. sudo systemctl frr restart
-12. sudo vtysh
+13. sudo systemctl frr restart
+14. sudo vtysh
 ```
 Hello, this is FRRouting (version 7.2).
 Copyright 1996-2005 Kunihiro Ishiguro, et al.
