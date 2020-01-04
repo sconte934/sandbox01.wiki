@@ -108,7 +108,7 @@ auto vlan10
 iface vlan10
     bridge-ports swp3
     bridge-vlan-aware no
-    address 10.10.250.17/24
+    address 10.10.250.17/28
 
 # r4 point to point link to r2
 auto swp1
