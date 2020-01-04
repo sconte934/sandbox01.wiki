@@ -361,6 +361,84 @@ Integrated configuration saved to /etc/frr//frr.conf
 [OK]
 r4# 
 ```
+### Example on r1
+* sudo vi /etc/hosts
+```
+127.0.0.1	localhost
+::1		localhost ip6-localhost ip6-loopback
+ff02::1		ip6-allnodes
+ff02::2		ip6-allrouters
+
+127.0.1.1	sw1
+```
+* sudo vi /etc/hostname
+```
+sw1
+```
+* sudo hostname sw1
+* sudo vi /etc/frr/daemons
+```
+# This file tells the frr package which daemons to start.
+#
+# Entries are in the format: <daemon>=(yes|no|priority)
+#   0, "no"  = disabled
+#   1, "yes" = highest priority
+#   2 .. 10  = lower priorities
+# Read /usr/share/doc/frr/README.Debian for details.
+#
+# Sample configurations for these daemons can be found in
+# /usr/share/doc/frr/examples/.
+#
+# ATTENTION:
+#
+# When activation a daemon at the first time, a config file, even if it is
+# empty, has to be present *and* be owned by the user and group "frr", else
+# the daemon will not be started by /etc/init.d/frr. The permissions should
+# be u=rw,g=r,o=.
+# When using "vtysh" such a config file is also needed. It should be owned by
+# group "frrvty" and set to ug=rw,o= though. Check /etc/pam.d/frr, too.
+#
+# The watchfrr daemon is always started. Per default in monitoring-only but
+# that can be changed via /etc/frr/daemons.conf.
+#
+zebra=yes
+bgpd=yes
+ospfd=no
+ospf6d=no
+ripd=no
+ripngd=no
+isisd=no
+pimd=no
+ldpd=no
+nhrpd=no
+eigrpd=no
+babeld=no
+sharpd=no
+pbrd=no
+vrrpd=no
+```
+* systemctl restart frr
+* sudo vtysh
+```
+vagrant@sw1:~$ sudo vtysh
+
+Hello, this is FRRouting (version 4.0+cl3u15).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+
+sw1# configure terminal
+sw1(config)# router bgp 30
+sw1(config-router)# neighbor 10.10.250.33 remote-as 20
+sw1(config-router)# network 10.10.20.0/24
+sw1(config-router)# network 10.10.30.0/24
+sw1(config-router)# network 10.10.40.0/24
+sw1(config-router)# end
+sw1# write mem
+Note: this version of vtysh never writes vtysh.conf
+Building Configuration...
+Integrated configuration saved to /etc/frr//frr.conf
+[OK]
+sw1# 
+```
 ### Verification Commands
 * show ip route
 * show ip route connected
