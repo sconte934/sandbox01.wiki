@@ -332,9 +332,9 @@ Hello, this is FRRouting (version 4.0+cl3u15).
 Copyright 1996-2005 Kunihiro Ishiguro, et al.
 
 r4# configure terminal
-r4(config)# interface swp2
+r4(config)# interface swp1
 r4(config-if)#  ip ospf network point-to-point
-r4(config-if)# interface swp3
+r4(config-if)# interface swp2
 r4(config-if)#  ip ospf network point-to-point
 r4(config-if)# router bgp 10
 r4(config-router)#  neighbor 10.10.254.1 remote-as 10
