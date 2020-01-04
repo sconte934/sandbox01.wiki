@@ -21,6 +21,10 @@ ff02::3	ip6-allhosts
 fw1
 ```
 7. sudo hostname fw1
-8. sudo vtysh
+8. sudo vi /etc/frr/daemons
+```
+
+```
+9. sudo vtysh
 ```
 ```
