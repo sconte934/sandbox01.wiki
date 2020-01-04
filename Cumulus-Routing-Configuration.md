@@ -1,7 +1,20 @@
 ### Example on r1
 
-* sudo vi /etc/frr/daemons
+* sudo vi /etc/hosts
+```
+127.0.0.1	localhost
+::1		localhost ip6-localhost ip6-loopback
+ff02::1		ip6-allnodes
+ff02::2		ip6-allrouters
 
+127.0.1.1	r1
+```
+* sudo vi /etc/hostname
+```
+r1
+```
+* sudo hostname r1
+* sudo vi /etc/frr/daemons
 ```
 # This file tells the frr package which daemons to start.
 #
@@ -42,21 +55,40 @@ sharpd=no
 pbrd=no
 vrrpd=no
 ```
-
 * systemctl restart frr
 * sudo vtysh
-
 ```
 Hello, this is FRRouting (version 4.0+cl3u15).
 Copyright 1996-2005 Kunihiro Ishiguro, et al.
 
-cumulus# configure terminal
-cumulus(config)# router ospf
-cumulus(config-router)# network 0.0.0.0/0 area 0
-cumulus(config-router)# end
-cumulus# write memory
+r1# configure terminal
+r1(config)# interface swp2
+r1(config-if)#  ip ospf network point-to-point
+r1(config-if)# interface swp3
+r1(config-if)#  ip ospf network point-to-point
+r1(config-if)# router bgp 10
+r1(config-router)#  neighbor 10.10.254.2 remote-as 10
+r1(config-router)#  neighbor 10.10.254.2 update-source 10.10.254.1
+r1(config-router)#  neighbor 10.10.254.3 remote-as 10
+r1(config-router)#  neighbor 10.10.254.3 update-source 10.10.254.1
+r1(config-router)#  neighbor 10.10.254.4 remote-as 10
+r1(config-router)#  neighbor 10.10.254.4 update-source 10.10.254.1
+r1(config-router)#  address-family ipv4 unicast
+r1(config-router-af)#   network 10.10.10.0/24
+r1(config-router-af)#   neighbor 10.10.254.2 next-hop-self
+r1(config-router-af)#   neighbor 10.10.254.3 next-hop-self
+r1(config-router-af)#   neighbor 10.10.254.4 next-hop-self
+r1(config-router-af)#  exit-address-family
+r1(config-router)# router ospf
+r1(config-router)#  passive-interface default
+r1(config-router)#  no passive-interface swp2
+r1(config-router)#  no passive-interface swp3
+r1(config-router)#  network 0.0.0.0/0 area 0
+r1(config-router)# end
+r1# write memory
 Note: this version of vtysh never writes vtysh.conf
 Building Configuration...
 Integrated configuration saved to /etc/frr//frr.conf
 [OK]
+r1# 
 ```
