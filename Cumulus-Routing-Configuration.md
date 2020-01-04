@@ -361,3 +361,10 @@ Integrated configuration saved to /etc/frr//frr.conf
 [OK]
 r4# 
 ```
+### Verification Commands
+* show ip route
+* show ip route connected
+* show ip route ospf
+* show ip ospf neighbor
+* show ip route bgp
+* show ip bgp summary
