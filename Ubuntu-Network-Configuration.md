@@ -1,4 +1,8 @@
 ### Example for c1
+* sudo apt update
+* sudo apt upgrade
+* sudo apt autoremove
+* sudo apt install w3m
 * sudo vi /etc/hosts
 ```
 127.0.0.1	localhost
@@ -43,3 +47,4 @@ network:
 
 * sudo netstat -rvn
 * sudo ifconfig
+* w3m 10.10.30.10
