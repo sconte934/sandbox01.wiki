@@ -21,7 +21,7 @@ ff02::3	ip6-allhosts
 fw1
 ```
 7. sudo hostname fw1
-8. sudo vi /etc/frr/daemons
+10. sudo vi /etc/frr/daemons
 ```
 # This file tells the frr package which daemons to start.
 #
@@ -99,7 +99,8 @@ vrrpd_options="  -A 127.0.0.1"
 #   all_wrap="/usr/bin/perf record --call-graph -"
 # the normal daemon command is added to this at the end.
 ```
-9. sudo vtysh
+11. sudo systemctl frr restart
+12. sudo vtysh
 ```
 Hello, this is FRRouting (version 7.2).
 Copyright 1996-2005 Kunihiro Ishiguro, et al.
