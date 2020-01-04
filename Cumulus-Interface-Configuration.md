@@ -6,6 +6,7 @@
 # The loopback network interface
 auto lo
 iface lo inet loopback
+    address 10.10.254.1/32
 
 # The primary network interface
 auto eth0
@@ -41,6 +42,7 @@ iface swp3
 # The loopback network interface
 auto lo
 iface lo inet loopback
+    address 10.10.254.2/32
 
 # The primary network interface
 auto eth0
@@ -66,6 +68,7 @@ iface swp2
 # The loopback network interface
 auto lo
 iface lo inet loopback
+    address 10.10.254.3/32
 
 # The primary network interface
 auto eth0
@@ -91,6 +94,7 @@ iface swp2
 # The loopback network interface
 auto lo
 iface lo inet loopback
+    address 10.10.254.4/32
 
 # The primary network interface
 auto eth0
