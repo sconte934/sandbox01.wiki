@@ -146,32 +146,29 @@ vagrant@fw1:~$ sudo vtysh -c 'show ip bgp summary'
 
 IPv4 Unicast Summary:
 BGP router identifier 10.10.250.33, local AS number 20 vrf-id 0
-BGP table version 1
-RIB entries 1, using 184 bytes of memory
+BGP table version 4
+RIB entries 7, using 1288 bytes of memory
 Peers 2, using 41 KiB of memory
 
 Neighbor        V         AS MsgRcvd MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd
-10.10.250.17    4         10     369     368        0    0    0 00:18:15            1
-10.10.250.34    4         30       0       0        0    0    0    never       Active
+10.10.250.17    4         10     587     587        0    0    0 00:29:08            1
+10.10.250.34    4         30      38      38        0    0    0 00:01:40            3
+
+Total number of neighbors 2
 ```
 #### Example 2
 ```
-vagrant@fw1:~$ sudo vtysh
-
-Hello, this is FRRouting (version 7.2).
-Copyright 1996-2005 Kunihiro Ishiguro, et al.
-
 fw1# show ip bgp summary
 
 IPv4 Unicast Summary:
 BGP router identifier 10.10.250.33, local AS number 20 vrf-id 0
-BGP table version 1
-RIB entries 1, using 184 bytes of memory
+BGP table version 4
+RIB entries 7, using 1288 bytes of memory
 Peers 2, using 41 KiB of memory
 
 Neighbor        V         AS MsgRcvd MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd
-10.10.250.17    4         10     376     376        0    0    0 00:18:37            1
-10.10.250.34    4         30       0       0        0    0    0    never       Active
+10.10.250.17    4         10     598     598        0    0    0 00:29:42            1
+10.10.250.34    4         30      49      49        0    0    0 00:02:14            3
 
 Total number of neighbors 2
 fw1# 
