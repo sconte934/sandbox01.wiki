@@ -20,7 +20,7 @@ ff02::3	ip6-allhosts
 ```
 fw1
 ```
-7. sudo hostname
+7. sudo hostname fw1
 8. sudo vtysh
 ```
 ```
