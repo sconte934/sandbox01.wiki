@@ -21,6 +21,24 @@ ff02::3	ip6-allhosts
 fw1
 ```
 7. sudo hostname fw1
+8. sudo vi /etc/netplan/netplan/50-cloud-init.yaml
+```
+network:
+    version: 2
+    ethernets:
+        enp0s3:
+            dhcp4: true
+            match:
+                macaddress: 02:83:96:c1:64:f9
+            set-name: enp0s3
+        enp0s8:
+            dhcp4: no
+            addresses: [10.10.250.18/28]
+        enp0s9:
+            dhcp4: no
+            addresses: [10.10.250.33/28]
+```
+9. sudo netplan apply
 10. sudo vi /etc/frr/daemons
 ```
 # This file tells the frr package which daemons to start.
