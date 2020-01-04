@@ -21,24 +21,28 @@ ff02::3	ip6-allhosts
 fw1
 ```
 7. sudo hostname fw1
-8. sudo vi /etc/netplan/netplan/50-cloud-init.yaml
+8. sudo vi /etc/network/interfaces.d/50-cloud-init.cfg
 ```
-network:
-    version: 2
-    ethernets:
-        enp0s3:
-            dhcp4: true
-            match:
-                macaddress: 02:83:96:c1:64:f9
-            set-name: enp0s3
-        enp0s8:
-            dhcp4: no
-            addresses: [10.10.250.18/28]
-        enp0s9:
-            dhcp4: no
-            addresses: [10.10.250.33/28]
+# This file is generated from information provided by
+# the datasource.  Changes to it will not persist across an instance.
+# To disable cloud-init's network configuration capabilities, write a file
+# /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg with the following:
+# network: {config: disabled}
+auto lo
+iface lo inet loopback
+
+auto enp0s3
+iface enp0s3 inet dhcp
+
+auto enp0s8
+iface enp0s8 inet static
+    address 10.10.250.18/28
+
+auto enp0s9
+iface enp0s9 inet static
+    address 10.10.250.33/28
 ```
-9. sudo netplan apply
+9. sudo systemctl restart networking
 10. sudo vi /etc/sysctl.conf
 ```
 #
