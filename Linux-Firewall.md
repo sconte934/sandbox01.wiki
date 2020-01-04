@@ -101,4 +101,18 @@ vrrpd_options="  -A 127.0.0.1"
 ```
 9. sudo vtysh
 ```
+Hello, this is FRRouting (version 7.2).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+
+fw1# configure terminal
+fw1(config)# router bgp 20
+fw1(config-router)#  neighbor 10.10.250.17 remote-as 10
+fw1(config-router)#  neighbor 10.10.250.34 remote-as 30
+fw1(config-router)# end
+fw1# write memory
+Note: this version of vtysh never writes vtysh.conf
+Building Configuration...
+Integrated configuration saved to /etc/frr/frr.conf
+[OK]
+fw1# 
 ```
