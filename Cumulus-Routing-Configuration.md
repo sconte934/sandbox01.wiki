@@ -361,7 +361,7 @@ Integrated configuration saved to /etc/frr//frr.conf
 [OK]
 r4# 
 ```
-### Example on r1
+### Example on sw1
 * sudo vi /etc/hosts
 ```
 127.0.0.1	localhost
