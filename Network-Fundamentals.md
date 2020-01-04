@@ -1,3 +1,4 @@
 **Reading Materials:**
 
 1. RFC 1918 Addresses (Private Addresses) [link](https://tools.ietf.org/html/rfc1918)
+2. TCP Handshake [link](https://en.wikipedia.org/wiki/Transmission_Control_Protocol)
