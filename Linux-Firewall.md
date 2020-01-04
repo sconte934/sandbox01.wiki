@@ -135,3 +135,7 @@ Integrated configuration saved to /etc/frr/frr.conf
 [OK]
 fw1# 
 ```
+### Verification Commands
+* show ip route
+* show ip bgp summary
+* show ip route bgp
