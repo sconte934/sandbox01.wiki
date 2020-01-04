@@ -368,3 +368,57 @@ r4#
 * show ip ospf neighbor
 * show ip route bgp
 * show ip bgp summary
+
+#### Sample Execution 1
+```
+vagrant@r1:~$ sudo vtysh -c 'show ip route ospf'
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP,
+       F - PBR,
+       > - selected route, * - FIB route
+
+O   10.0.2.0/24 [110/100] is directly connected, eth0, 00:02:52
+O   10.10.10.0/24 [110/10] is directly connected, vlan10, 03:41:41
+O   10.10.250.0/30 [110/100] is directly connected, swp2, 03:05:05
+O   10.10.250.4/30 [110/100] is directly connected, swp3, 03:00:11
+O>* 10.10.250.8/30 [110/200] via 10.10.250.2, swp2, 03:00:15
+O>* 10.10.250.12/30 [110/200] via 10.10.250.6, swp3, 02:41:50
+O>* 10.10.250.16/28 [110/210] via 10.10.250.2, swp2, 02:34:28
+  *                           via 10.10.250.6, swp3, 02:34:28
+O   10.10.254.1/32 [110/0] is directly connected, lo, 03:41:41
+O>* 10.10.254.2/32 [110/100] via 10.10.250.2, swp2, 03:00:15
+O>* 10.10.254.3/32 [110/100] via 10.10.250.6, swp3, 02:41:50
+O>* 10.10.254.4/32 [110/200] via 10.10.250.2, swp2, 02:38:08
+  *                          via 10.10.250.6, swp3, 02:38:08
+
+```
+#### Sample Execution 2
+```
+vagrant@r1:~$ sudo vtysh
+
+Hello, this is FRRouting (version 4.0+cl3u15).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+
+r1# sho ip route ospf
+Codes: K - kernel route, C - connected, S - static, R - RIP,
+       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, D - SHARP,
+       F - PBR,
+       > - selected route, * - FIB route
+
+O   10.0.2.0/24 [110/100] is directly connected, eth0, 00:03:25
+O   10.10.10.0/24 [110/10] is directly connected, vlan10, 03:42:14
+O   10.10.250.0/30 [110/100] is directly connected, swp2, 03:05:38
+O   10.10.250.4/30 [110/100] is directly connected, swp3, 03:00:44
+O>* 10.10.250.8/30 [110/200] via 10.10.250.2, swp2, 03:00:48
+O>* 10.10.250.12/30 [110/200] via 10.10.250.6, swp3, 02:42:23
+O>* 10.10.250.16/28 [110/210] via 10.10.250.2, swp2, 02:35:01
+  *                           via 10.10.250.6, swp3, 02:35:01
+O   10.10.254.1/32 [110/0] is directly connected, lo, 03:42:14
+O>* 10.10.254.2/32 [110/100] via 10.10.250.2, swp2, 03:00:48
+O>* 10.10.254.3/32 [110/100] via 10.10.250.6, swp3, 02:42:23
+O>* 10.10.254.4/32 [110/200] via 10.10.250.2, swp2, 02:38:41
+  *                          via 10.10.250.6, swp3, 02:38:41
+r1# 
+```
