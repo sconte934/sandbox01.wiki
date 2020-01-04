@@ -121,6 +121,52 @@ iface swp2
     address 10.10.250.14/30
 ```
 * sudo ifreload -a
+### Example for sw1
+
+* sudo vi /etc/network/interfaces
+```
+auto lo
+iface lo inet loopback
+
+# The primary network interface
+auto eth0
+iface eth0 inet dhcp
+
+auto swp1
+iface swp1
+    address 10.10.250.34/28
+
+auto swp2
+iface swp2
+
+auto swp3
+iface swp3
+
+auto swp4
+iface swp4
+
+auto swp5
+iface swp5
+
+auto vlan20
+iface vlan20
+    bridge-ports swp2
+    bridge-vlan-aware no
+    address 10.10.20.1/24
+
+auto vlan30
+iface vlan30
+    bridge-ports swp3 swp4
+    bridge-vlan-aware no
+    address 10.10.30.1/24
+
+auto vlan40
+iface vlan40
+    bridge-ports swp5
+    bridge-vlan-aware no
+    address 10.10.40.1/24
+```
+* sudo ifreload -a
 
 ### Verification commands
 * ifconfig 
