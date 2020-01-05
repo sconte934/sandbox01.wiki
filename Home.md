@@ -7,6 +7,7 @@
 * [Building a Linux Firewall with iptables & frr](https://github.com/sconte934/sandbox01/wiki/Linux-Firewall)
 * [Building a Linux NGINX server](https://github.com/sconte934/sandbox01/wiki/NGINX)
 * [HA Proxy Configuration]()
+* [Building a MySQL Database]()
 * [Setting Up Vault to Secure & Store Secrets]()
 * [Building a Configuration Management Server with Ansible]()
 * [Developing Playbooks with Ansible]()
