@@ -49,6 +49,6 @@ network:
 
 * sudo netstat -rvn
 * sudo ifconfig
-* cd share
+* cd /home/vagrant/share
     * ansible all -m ping
 * w3m 10.10.30.10
