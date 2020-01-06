@@ -49,5 +49,6 @@ network:
 
 * sudo netstat -rvn
 * sudo ifconfig
-* cd share && ansible all -m ping
+* cd share
+    * ansible all -m ping
 * w3m 10.10.30.10
