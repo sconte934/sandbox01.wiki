@@ -50,3 +50,4 @@ network:
 * sudo netstat -rvn
 * sudo ifconfig
 * w3m 10.10.30.10
+* ansible -i share/hosts all -m ping
