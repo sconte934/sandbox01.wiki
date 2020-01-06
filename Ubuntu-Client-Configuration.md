@@ -3,6 +3,8 @@
 * sudo apt upgrade
 * sudo apt autoremove
 * sudo apt install w3m
+* sudo apt install ansible
+* sudo apt install sshpass
 * sudo vi /etc/hosts
 ```
 127.0.0.1	localhost
