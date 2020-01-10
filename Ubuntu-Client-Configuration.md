@@ -7,9 +7,6 @@
 * sudo apt install sshpass
 * sudo vi /etc/hosts
 ```
-127.0.0.1	localhost
-
-# The following lines are desirable for IPv6 capable hosts
 127.0.0.1	c1
 127.0.1.1	vagrant.vm	vagrant
 
